@@ -1,0 +1,19 @@
+
+*{
+  margin: 0;
+  padding: 0;
+}
+
+body{
+   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+    background: url(/bg.jpg);
+
+        /* background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat; */
+}
+
+

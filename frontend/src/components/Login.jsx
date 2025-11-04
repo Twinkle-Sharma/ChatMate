@@ -1,0 +1,111 @@
+import React, { useState } from 'react'
+import toast from 'react-hot-toast';
+import { Link, useNavigate } from 'react-router-dom';
+import axios  from 'axios';
+import { useDispatch } from 'react-redux';
+import { setAuthUser } from '../redux/userSlice';
+
+const Login = () => {
+
+  const [user, setUser] = useState({ 
+    
+    username:"",
+    password:"",
+    
+  });
+  
+  const dispatch =useDispatch();
+  const navigate = useNavigate();
+  
+  const onSubmitHandler = async(e)=>{
+    e.preventDefault();
+   try {
+    
+    const res = await axios.post(`http://localhost:8080/api/v1/user/login`,user,{
+      headers: {
+        "Content-Type":'application/json'
+      },
+      withCredentials:true
+    });
+
+   
+      navigate('/');
+      
+      dispatch(setAuthUser(res.data));
+
+  
+  }
+   catch (error) {
+    toast.error(error.response.data.message);
+    console.log(error);
+  }
+ 
+    setUser({
+       
+    username:"",
+    password:"",
+    
+    })
+  
+  }
+
+  return (
+    <div className='min-w-96 mx-auto'>
+      <div className='w-full p-6 rounded-lg shadow-md bg-gray-400 
+  h-full w-full bg-gray-400 rounded-md bg-clip-padding backdrop-filter backdrop-blur-md 
+  bg-opacity-10 border border-gray-100'>
+
+        <h1 className='text-3xl font-bold text-center mb-4 text-black'>Login</h1>
+        <form onSubmit={onSubmitHandler} action="" className="flex flex-col gap-4">
+          
+
+          <div>
+            <label className="label p-2">
+              <span className="text-base label-text text-white">Username</span>
+            </label>
+            <input
+            value={user.username}
+            onChange={(e)=>setUser({...user,username:e.target.value})}
+              className="w-full p-2 rounded-md outline-none input input-bordered h-10"
+              type="text"
+              placeholder="Enter your username"
+            />
+          </div>
+
+          <div>
+            <label className="label p-2">
+              <span className="text-base label-text text-white">Password</span>
+            </label>
+            <input
+            value={user.password}
+            onChange={(e)=>setUser({...user,password:e.target.value})}
+              className="w-full p-2 rounded-md outline-none input input-bordered h-10"
+              type="password"
+              placeholder="Enter your password"
+            />
+          </div>
+
+          
+            <p className='text-center my-2  text-white'>Don't have an account?  <Link to="/signup">Signup</Link>
+            </p>
+           
+         
+          
+          <div>
+            <button type='submit'
+              className="w-full mt-1 py-2 rounded-md bg-slate-800 text-white 
+               font-semibold border border-slate-700 
+               hover:bg-slate-700 transition-all duration-300"
+  >
+            Login
+              </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  )
+}
+
+export default Login
