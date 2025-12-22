@@ -13,7 +13,7 @@ const useGetOtherUsers = () => {
 
         try {
             axios.defaults.withCredentials = true;
-           const res = await axios.get(`https://chatmate-pw4o.onrender.com/api/v1/user/`);
+           const res = await axios.get(`https://chatmate-1-ujp0.onrender.com/api/v1/user/`);
            
            //store
         dispatch(setOtherUsers(res.data.otherUsers));
