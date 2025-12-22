@@ -19,21 +19,16 @@ import { setSocket } from './redux/socketSlice';
 // import tailwind from "tailwindcss";
 const router = createBrowserRouter([
   {
-    path:"/",
-    element:<HomePage />
-
+    path: "/",
+    element: <Signup />  // default page
   },
-
   {
-    path:"/signup",
-    element:<Signup />
-
+    path: "/login",
+    element: <Login />
   },
-
   {
-    path:"/login",
-    element:<Login />
-
+    path: "/home",
+    element: <HomePage />
   }
 ]);
 
