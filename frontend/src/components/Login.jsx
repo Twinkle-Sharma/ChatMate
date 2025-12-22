@@ -21,7 +21,7 @@ const Login = () => {
     e.preventDefault();
    try {
     
-    const res = await axios.post(`https://chatmate-pw4o.onrender.com/api/v1/user/login`,user,{
+    const res = await axios.post(`https://chatmate-1-ujp0.onrender.com/api/v1/user/login`,user,{
       headers: {
         "Content-Type":'application/json'
       },
