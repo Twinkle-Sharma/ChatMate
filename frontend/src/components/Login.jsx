@@ -29,7 +29,7 @@ const Login = () => {
     });
 
    
-      navigate('/');
+      navigate('/home');
       
       dispatch(setAuthUser(res.data));
 
