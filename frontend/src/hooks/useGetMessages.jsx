@@ -13,7 +13,7 @@ const dispatch = useDispatch();
          
 
             axios.defaults.withCredentials = true;
-            const res = await axios.get(`https://chatmate-pw4o.onrender.com/api/v1/message/${selectedUser?._id}`);
+            const res = await axios.get(`https://chatmate-1-ujp0.onrender.com/api/v1/message/${selectedUser?._id}`);
             // console.log(res);
             dispatch(setMessages(res.data));
         } 
