@@ -23,7 +23,7 @@ const onSubmitHandler = async(e)=>{
   e.preventDefault();
   try {
     
-    const res = await axios.post(`https://chatmate-pw4o.onrender.com/api/v1/user/register`,user,{
+    const res = await axios.post(`https://chatmate-1-ujp0.onrender.com/api/v1/user/register`,user,{
       headers: {
         "Content-Type":'application/json'
       },
