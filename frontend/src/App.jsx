@@ -45,7 +45,7 @@ const App = () => {
 
   useEffect(() => {
     if (authUser) {
-      const socket = io('https://chatmate-pw4o.onrender.com', {
+      const socket = io('https://chatmate-1-ujp0.onrender.com/', {
         withCredentials: true,
         query:{
           userId:authUser._id
