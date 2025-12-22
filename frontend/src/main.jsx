@@ -10,7 +10,7 @@ import { persistStore } from 'redux-persist';
 
 let persistor = persistStore(store);
 
-export const BASE_URL="https://chatmate-pw4o.onrender.com"
+export const BASE_URL="http://localhost:8080"
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
